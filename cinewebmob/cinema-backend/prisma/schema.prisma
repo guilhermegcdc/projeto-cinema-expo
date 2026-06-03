@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 1. Entidade Género
+model Genero {
+  id     String  @id @default(uuid())
+  nome   String  @unique
+  filmes Filme[]
+}
+
+// 2. Entidade Filme
+model Filme {
+  id                  String   @id @default(uuid())
+  titulo              String
+  duracao             Int      // em minutos
+  classificacaoEtaria String
+  generoId            String
+  genero              Genero   @relation(fields: [generoId], references: [id])
+  sessoes             Sessao[]
+}
+
+// 3. Entidade Sala
+model Sala {
+  id         String   @id @default(uuid())
+  numero     String   @unique // Pode ser "Sala 1", "VIP A", etc.
+  capacidade Int
+  sessoes    Sessao[]
+}
+
+// 4. Entidade Sessão
+model Sessao {
+  id            String     @id @default(uuid())
+  data          DateTime   // Guarda a data e o horário
+  valorIngresso Float
+  filmeId       String
+  salaId        String
+  filme         Filme      @relation(fields: [filmeId], references: [id])
+  sala          Sala       @relation(fields: [salaId], references: [id])
+  ingressos     Ingresso[]
+}
+
+// 5. Entidade Ingresso
+model Ingresso {
+  id        String  @id @default(uuid())
+  tipo      String  // Ex: "Inteira", "Meia"
+  valorPago Float
+  sessaoId  String
+  pedidoId  String? // Opcional, pois pode ser atrelado a um pedido depois
+  sessao    Sessao  @relation(fields: [sessaoId], references: [id])
+  pedido    Pedido? @relation(fields: [pedidoId], references: [id])
+}
+
+// 6. Entidade Lanche Combo
+model LancheCombo {
+  id        String   @id @default(uuid())
+  nome      String
+  descricao String
+  preco     Float
+  pedidos   Pedido[] // Relacionamento muitos-para-muitos com Pedido
+}
+
+// 7. Entidade Pedido
+model Pedido {
+  id         String        @id @default(uuid())
+  valorTotal Float
+  dataHora   DateTime      @default(now())
+  ingressos  Ingresso[]
+  lanches    LancheCombo[] // Relacionamento muitos-para-muitos com Lanche
+}
