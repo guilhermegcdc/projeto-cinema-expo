@@ -13,4 +13,9 @@ export class CreatePedidoDto {
     @IsString({ each: true })
     @IsOptional()
     lancheIds?: string[];
+
+    @ApiProperty({ description: 'ID do usuário (opcional)', required: false })
+    @IsString()
+    @IsOptional()
+    userId?: string;
 }

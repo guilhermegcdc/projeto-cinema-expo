@@ -51,7 +51,7 @@ const SalasList = ({ salas, onDelete, onEdit }: SalasListProps) => {
   return (
     <>
       <div className="table-responsive">
-        <table className="table table-hover align-middle shadow-sm">
+        <table className="table table-hover align-middle shadow-sm cine-table">
           <thead className="bg-danger text-white">
             <tr>
               <th><i className="bi bi-hash me-1"></i>Número</th>
@@ -101,8 +101,8 @@ const SalasList = ({ salas, onDelete, onEdit }: SalasListProps) => {
       {salaVisualizar && (
         <div className="modal show d-block" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
           <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content">
-              <div className="modal-header bg-danger text-white">
+            <div className="modal-content" style={{ borderRadius: '12px', overflow: 'hidden' }}>
+              <div className="modal-header bg-danger text-white cine-gradient-header">
                 <h5 className="modal-title">
                   <i className="bi bi-grid-3x3 me-2"></i>
                   Layout {salaVisualizar.numero}

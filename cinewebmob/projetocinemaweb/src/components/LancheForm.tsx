@@ -75,14 +75,14 @@ const LancheForm = ({ onSuccess, lancheEditando, onCancel }: LancheFormProps) =>
   };
 
   return (
-    <div className="card border-0 shadow-sm bg-light">
-      <div className="card-header bg-danger text-white d-flex justify-content-between align-items-center">
-        <h5 className="mb-0">
+    <div className="card border-0 shadow-sm bg-light cine-card">
+      <div className="card-header cine-card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 className="mb-0 text-danger">
           <i className={`bi ${lancheEditando ? 'bi-pencil-square' : 'bi-plus-circle'} me-2`}></i>
           {lancheEditando ? 'Editar Lanche' : 'Cadastrar Lanche'}
         </h5>
         {lancheEditando && (
-          <button type="button" className="btn btn-sm btn-outline-light" onClick={onCancel}>
+          <button type="button" className="btn btn-sm btn-outline-danger" onClick={onCancel}>
             Cancelar
           </button>
         )}

@@ -27,6 +27,12 @@ export class SessaoController {
     return this.sessaoService.findOne(id);
   }
 
+  @Get(':id/assentos')
+  @ApiOperation({ summary: 'Lista os assentos ocupados de uma sessão' })
+  async getOccupiedSeats(@Param('id') id: string) {
+    return this.sessaoService.getOccupiedSeats(id);
+  }
+
   @Patch(':id')
   @ApiOperation({ summary: 'Atualiza os dados de uma sessão' })
   update(@Param('id') id: string, @Body() updateSessaoDto: UpdateSessaoDto) {

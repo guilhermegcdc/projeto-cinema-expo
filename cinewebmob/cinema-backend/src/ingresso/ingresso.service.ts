@@ -7,7 +7,7 @@ export class IngressoService {
   constructor(private prisma: PrismaService) { }
 
   async create(createIngressoDto: CreateIngressoDto) {
-    const { sessaoId, tipo, valorPago } = createIngressoDto;
+    const { sessaoId, tipo, valorPago, assento } = createIngressoDto;
 
     const sessao = await this.prisma.sessao.findUnique({
       where: { id: sessaoId },
@@ -31,6 +31,7 @@ export class IngressoService {
         tipo,
         valorPago,
         sessaoId,
+        assento,
       },
     });
   }

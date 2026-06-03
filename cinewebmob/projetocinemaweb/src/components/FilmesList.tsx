@@ -45,7 +45,7 @@ const FilmesList = ({ filmes, onDelete, onEdit }: FilmesListProps) => {
     <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
       {filmes.map((filme) => (
         <div className="col" key={filme.id}>
-          <div className="card h-100 bg-white border-0 shadow-sm">
+          <div className="card h-100 bg-white border-0 shadow-sm cine-card hover-lift">
             <div className="card-body">
               <div className="d-flex justify-content-between align-items-start mb-2">
                 <h5 className="card-title text-danger fw-bold mb-0">{filme.titulo}</h5>

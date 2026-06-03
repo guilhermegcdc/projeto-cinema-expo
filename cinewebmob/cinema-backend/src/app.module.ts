@@ -9,9 +9,10 @@ import { SessaoModule } from './sessao/sessao.module';
 import { IngressoModule } from './ingresso/ingresso.module';
 import { LancheComboModule } from './lanche-combo/lanche-combo.module';
 import { PedidoModule } from './pedido/pedido.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
-  imports: [PrismaModule, GeneroModule, FilmeModule, SalaModule, SessaoModule, IngressoModule, LancheComboModule, PedidoModule],
+  imports: [PrismaModule, AuthModule, GeneroModule, FilmeModule, SalaModule, SessaoModule, IngressoModule, LancheComboModule, PedidoModule],
   controllers: [AppController],
   providers: [AppService],
 })

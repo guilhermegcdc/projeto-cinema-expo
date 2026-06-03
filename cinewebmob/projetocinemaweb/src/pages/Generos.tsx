@@ -77,24 +77,30 @@ const Generos = () => {
   return (
     <>
       <Navbar />
-      <div className="container">
-        <div className="d-flex align-items-center mb-4">
-          <i className="bi bi-tags-fill text-danger fs-2 me-3"></i>
-          <div>
-            <h1 className="mb-0 fw-bold text-danger">Gêneros</h1>
-            <p className="text-muted mb-0">Gerencie os gêneros dos filmes</p>
+      <div className="cine-main-content fade-in">
+        <div className="container py-4">
+        <div className="card border-0 shadow-sm mb-4 cine-card">
+          <div className="card-body d-flex justify-content-between align-items-center">
+            <div className="d-flex align-items-center">
+              <i className="bi bi-tags-fill text-danger fs-2 me-3"></i>
+              <div>
+                <h1 className="mb-0 fw-bold text-danger">Gêneros</h1>
+                <p className="text-muted mb-0">Gerencie os gêneros dos filmes</p>
+              </div>
+            </div>
+            <span className="badge bg-danger fs-6">{generos.length} gênero(s)</span>
           </div>
         </div>
 
         {/* Formulário */}
-        <div className="card border-0 shadow-sm bg-light mb-4">
-          <div className="card-header bg-danger text-white d-flex justify-content-between align-items-center">
-            <h5 className="mb-0">
+        <div className="card border-0 shadow-sm bg-light mb-4 cine-card">
+          <div className="card-header cine-card-header bg-white d-flex justify-content-between align-items-center">
+            <h5 className="mb-0 text-danger">
               <i className={`bi ${editando ? 'bi-pencil-square' : 'bi-plus-circle'} me-2`}></i>
               {editando ? 'Editar Gênero' : 'Cadastrar Gênero'}
             </h5>
             {editando && (
-              <button className="btn btn-sm btn-outline-light" onClick={() => setEditando(null)}>
+              <button className="btn btn-sm btn-outline-danger" onClick={() => setEditando(null)}>
                 Cancelar
               </button>
             )}
@@ -143,7 +149,7 @@ const Generos = () => {
           </div>
         ) : (
           <div className="table-responsive">
-            <table className="table table-hover align-middle shadow-sm">
+            <table className="table table-hover align-middle shadow-sm cine-table">
               <thead className="bg-danger text-white">
                 <tr>
                   <th><i className="bi bi-tag me-1"></i>Nome</th>
@@ -176,6 +182,7 @@ const Generos = () => {
             </table>
           </div>
         )}
+      </div>
       </div>
     </>
   );

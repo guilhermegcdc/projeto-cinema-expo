@@ -1,4 +1,4 @@
-import { IsString, IsNotEmpty, IsNumber, Min } from 'class-validator';
+import { IsString, IsNotEmpty, IsNumber, Min, IsOptional } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateIngressoDto {
@@ -17,4 +17,9 @@ export class CreateIngressoDto {
     @IsString()
     @IsNotEmpty()
     sessaoId: string;
+
+    @ApiProperty({ description: 'Assento escolhido (ex: A1, B3)', required: false })
+    @IsString()
+    @IsOptional()
+    assento?: string;
 }

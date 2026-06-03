@@ -8,7 +8,7 @@ async function bootstrap() {
 
   // Permite que o frontend (localhost:8080) acesse o backend (localhost:3000)
   app.enableCors({
-    origin: ['http://localhost:8080', 'http://localhost:3000'],
+    origin: true,
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
   });
@@ -24,6 +24,7 @@ async function bootstrap() {
     .setTitle('API do Cinema - Lab 01')
     .setDescription('Sistema de gerenciamento do cinema com regras de negócio')
     .setVersion('1.0')
+    .addBearerAuth()
     .build();
 
   const document = SwaggerModule.createDocument(app, config);

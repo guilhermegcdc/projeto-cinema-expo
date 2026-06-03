@@ -36,17 +36,20 @@ const Salas = () => {
   };
 
   return (
-    // MUDANÇA: Fundo Claro
-    <div className="min-vh-100 bg-light">
+    <>
       <Navbar />
+      <div className="cine-main-content fade-in">
       <div className="container py-4">
-        <div className="d-flex align-items-center mb-4">
-          {/* MUDANÇA: Ícone Vermelho */}
-          <i className="bi bi-door-open text-danger display-5 me-3"></i>
-          <div>
-            {/* MUDANÇA: Texto Escuro */}
-            <h1 className="text-dark mb-0">Salas</h1>
-            <p className="text-secondary mb-0">Gerencie as salas de exibição do cinema</p>
+        <div className="card border-0 shadow-sm mb-4 cine-card">
+          <div className="card-body d-flex justify-content-between align-items-center">
+            <div className="d-flex align-items-center">
+              <i className="bi bi-door-open text-danger display-5 me-3"></i>
+              <div>
+                <h1 className="text-dark mb-0">Salas</h1>
+                <p className="text-secondary mb-0">Gerencie as salas de exibição do cinema</p>
+              </div>
+            </div>
+            <span className="badge bg-danger fs-6">{salas.length} sala(s)</span>
           </div>
         </div>
 
@@ -62,10 +65,9 @@ const Salas = () => {
           {/* Card de Informações */}
           <div className="col-lg-6 mb-4">
             {/* MUDANÇA: Card Branco com Sombra */}
-            <div className="card bg-white border-0 shadow-sm h-100">
-              {/* MUDANÇA: Header Vermelho */}
-              <div className="card-header bg-danger text-white">
-                <h5 className="mb-0">
+            <div className="card bg-white border-0 shadow-sm h-100 cine-card">
+              <div className="card-header cine-card-header bg-white">
+                <h5 className="mb-0 text-danger">
                   <i className="bi bi-info-circle me-2"></i>
                   Informações
                 </h5>
@@ -96,10 +98,6 @@ const Salas = () => {
                 <i className="bi bi-list-ul me-2"></i>
                 Salas Cadastradas
               </h4>
-              {/* MUDANÇA: Badge Vermelha */}
-              <span className="badge bg-danger">
-                {salas.length} sala(s)
-              </span>
             </div>
             {loading ? (
               <div className="text-center py-5">
@@ -121,7 +119,8 @@ const Salas = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

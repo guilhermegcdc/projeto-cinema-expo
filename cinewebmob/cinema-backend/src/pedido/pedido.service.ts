@@ -7,7 +7,7 @@ export class PedidoService {
   constructor(private prisma: PrismaService) { }
 
   async create(createPedidoDto: CreatePedidoDto) {
-    const { ingressoIds = [], lancheIds = [] } = createPedidoDto;
+    const { ingressoIds = [], lancheIds = [], userId } = createPedidoDto;
 
     // Proteção básica: não dá pra criar pedido vazio
     if (ingressoIds.length === 0 && lancheIds.length === 0) {
@@ -54,6 +54,7 @@ export class PedidoService {
     return this.prisma.pedido.create({
       data: {
         valorTotal,
+        userId: userId || null,
         // Conecta os relacionamentos que você definiu no Prisma!
         ingressos: {
           connect: ingressoIds.map(id => ({ id }))
@@ -83,5 +84,16 @@ export class PedidoService {
 
     if (!pedido) throw new NotFoundException('Pedido não encontrado');
     return pedido;
+  }
+
+  async findByUser(userId: string) {
+    return this.prisma.pedido.findMany({
+      where: { userId },
+      include: {
+        ingressos: { include: { sessao: { include: { filme: true, sala: true } } } },
+        lanches: true,
+      },
+      orderBy: { dataHora: 'desc' },
+    });
   }
 }

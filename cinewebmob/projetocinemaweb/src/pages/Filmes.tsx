@@ -35,17 +35,20 @@ const Filmes = () => {
   };
 
   return (
-    // MUDANÇA: bg-light (fundo claro)
-    <div className="min-vh-100 bg-light">
+    <>
       <Navbar />
+      <div className="cine-main-content fade-in">
       <div className="container py-4">
-        <div className="d-flex align-items-center mb-4">
-          {/* MUDANÇA: Ícone Vermelho */}
-          <i className="bi bi-camera-reels text-danger display-5 me-3"></i>
-          <div>
-            {/* MUDANÇA: Título Escuro/Vermelho */}
-            <h1 className="text-dark mb-0">Filmes</h1>
-            <p className="text-secondary mb-0">Gerencie o catálogo de filmes do cinema</p>
+        <div className="card border-0 shadow-sm mb-4 cine-card">
+          <div className="card-body d-flex justify-content-between align-items-center">
+            <div className="d-flex align-items-center">
+              <i className="bi bi-camera-reels text-danger display-5 me-3"></i>
+              <div>
+                <h1 className="text-dark mb-0">Filmes</h1>
+                <p className="text-secondary mb-0">Gerencie o catálogo de filmes do cinema</p>
+              </div>
+            </div>
+            <span className="badge bg-danger fs-6">{filmes.length} filme(s)</span>
           </div>
         </div>
 
@@ -62,15 +65,10 @@ const Filmes = () => {
         <div className="row">
           <div className="col-12">
             <div className="d-flex justify-content-between align-items-center mb-3">
-              {/* MUDANÇA: Subtítulo cinza escuro */}
               <h4 className="text-secondary mb-0">
                 <i className="bi bi-list-ul me-2"></i>
                 Filmes Cadastrados
               </h4>
-              {/* MUDANÇA: Badge vermelha */}
-              <span className="badge bg-danger">
-                {filmes.length} filme(s)
-              </span>
             </div>
             {loading ? (
               <div className="text-center py-5">
@@ -92,7 +90,8 @@ const Filmes = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

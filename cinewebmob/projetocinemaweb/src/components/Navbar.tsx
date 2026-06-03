@@ -1,37 +1,72 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+
+const navItems = [
+  { path: '/', label: 'Home', icon: 'bi-house' },
+  { path: '/generos', label: 'Gêneros', icon: 'bi-tags' },
+  { path: '/filmes', label: 'Filmes', icon: 'bi-camera-reels' },
+  { path: '/salas', label: 'Salas', icon: 'bi-door-open' },
+  { path: '/sessoes', label: 'Sessões', icon: 'bi-calendar-event' },
+  { path: '/lanches', label: 'Lanches', icon: 'bi-cup-straw' },
+];
 
 export function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+
+  const toggleSidebar = () => setMobileOpen((prev) => !prev);
+  const closeSidebar = () => setMobileOpen(false);
+
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-danger mb-4 shadow">
-      <div className="container">
-        <Link className="navbar-brand fw-bold fs-3" to="/">
-          <i className="bi bi-film"></i> CINEWEB
+    <>
+      {/* Mobile toggle button */}
+      <button
+        className="sidebar-toggle-btn"
+        onClick={toggleSidebar}
+        aria-label="Toggle navigation"
+      >
+        <i className={`bi ${mobileOpen ? 'bi-x-lg' : 'bi-list'}`}></i>
+      </button>
+
+      {/* Mobile overlay */}
+      <div
+        className={`sidebar-overlay ${mobileOpen ? 'show' : ''}`}
+        onClick={closeSidebar}
+      />
+
+      {/* Sidebar */}
+      <aside className={`cine-sidebar ${mobileOpen ? 'open' : ''}`}>
+        <Link to="/" className="sidebar-brand" onClick={closeSidebar}>
+          <i className="bi bi-film brand-icon"></i>
+          <span className="brand-text">CINEWEB</span>
         </Link>
 
-        <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-          <span className="navbar-toggler-icon"></span>
-        </button>
-
-        <div className="collapse navbar-collapse" id="navbarNav">
-          <ul className="navbar-nav ms-auto align-items-center">
-            <li className="nav-item">
-              <Link className="nav-link text-white fw-semibold mx-2" to="/generos">GÊNEROS</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link text-white fw-semibold mx-2" to="/filmes">FILMES</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link text-white fw-semibold mx-2" to="/salas">SALAS</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link text-white fw-semibold mx-2" to="/sessoes">SESSÕES</Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link text-white fw-semibold mx-2" to="/lanches">LANCHES</Link>
-            </li>
+        <nav className="mt-3 flex-grow-1">
+          <ul className="list-unstyled mb-0">
+            {navItems.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    className={`nav-link ${isActive ? 'active' : ''}`}
+                    onClick={closeSidebar}
+                  >
+                    <i className={`bi ${item.icon}`}></i>
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
+        </nav>
+
+        <div className="p-3 border-top mt-auto">
+          <small className="text-muted d-block text-center">
+            © 2026 CineWeb
+          </small>
         </div>
-      </div>
-    </nav>
+      </aside>
+    </>
   );
 }

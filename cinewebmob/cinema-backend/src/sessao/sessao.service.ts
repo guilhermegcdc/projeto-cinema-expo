@@ -64,6 +64,15 @@ export class SessaoService {
     return sessao;
   }
 
+  async getOccupiedSeats(sessaoId: string) {
+    await this.findOne(sessaoId); // valida se existe
+    const ingressos = await this.prisma.ingresso.findMany({
+      where: { sessaoId, assento: { not: null } },
+      select: { assento: true },
+    });
+    return ingressos.map(i => i.assento);
+  }
+
   async update(id: string, updateSessaoDto: UpdateSessaoDto) {
     await this.findOne(id);
     // Para simplificar e evitar problemas com atualização de horário burlando a regra,

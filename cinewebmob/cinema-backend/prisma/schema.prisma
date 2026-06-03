@@ -44,11 +44,23 @@ model Sessao {
   ingressos     Ingresso[]
 }
 
+// 8. Entidade Usuário (para autenticação mobile)
+model User {
+  id        String   @id @default(uuid())
+  nome      String
+  email     String   @unique
+  senha     String   // hash bcrypt
+  createdAt DateTime @default(now())
+  pedidos   Pedido[]
+}
+
+
 // 5. Entidade Ingresso
 model Ingresso {
   id        String  @id @default(uuid())
   tipo      String  // Ex: "Inteira", "Meia"
   valorPago Float
+  assento   String? // Ex: "A1", "B3" - para seleção visual de assentos
   sessaoId  String
   pedidoId  String? // Opcional, pois pode ser atrelado a um pedido depois
   sessao    Sessao  @relation(fields: [sessaoId], references: [id])
@@ -69,6 +81,8 @@ model Pedido {
   id         String        @id @default(uuid())
   valorTotal Float
   dataHora   DateTime      @default(now())
+  userId     String?
+  user       User?         @relation(fields: [userId], references: [id])
   ingressos  Ingresso[]
   lanches    LancheCombo[] // Relacionamento muitos-para-muitos com Lanche
 }

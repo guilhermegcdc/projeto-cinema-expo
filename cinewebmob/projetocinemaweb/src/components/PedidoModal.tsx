@@ -122,9 +122,9 @@ const PedidoModal = ({ isOpen, onClose, sessao }: PedidoModalProps) => {
   return (
     <div className="modal d-block" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
       <div className="modal-dialog modal-lg modal-dialog-centered">
-        <div className="modal-content bg-white border-0 shadow">
+        <div className="modal-content bg-white border-0 shadow" style={{ borderRadius: '12px', overflow: 'hidden' }}>
 
-          <div className="modal-header bg-danger text-white border-0">
+          <div className="modal-header bg-danger text-white border-0 cine-gradient-header">
             <h5 className="modal-title"><i className="bi bi-cart me-2"></i>Novo Pedido</h5>
             <button type="button" className="btn-close btn-close-white" onClick={onClose} disabled={loading}></button>
           </div>

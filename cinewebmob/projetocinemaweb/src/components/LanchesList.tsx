@@ -31,7 +31,7 @@ const LanchesList = ({ lanches, onDelete, onEdit }: LanchesListProps) => {
 
   return (
     <div className="table-responsive">
-      <table className="table table-hover align-middle shadow-sm">
+      <table className="table table-hover align-middle shadow-sm cine-table">
         <thead className="bg-danger text-white">
           <tr>
             <th>Nome</th>

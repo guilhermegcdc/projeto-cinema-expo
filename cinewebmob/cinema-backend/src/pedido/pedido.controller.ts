@@ -25,4 +25,10 @@ export class PedidoController {
   findOne(@Param('id') id: string) {
     return this.pedidoService.findOne(id);
   }
+
+  @Get('user/:userId')
+  @ApiOperation({ summary: 'Lista pedidos de um usuário' })
+  findByUser(@Param('userId') userId: string) {
+    return this.pedidoService.findByUser(userId);
+  }
 }

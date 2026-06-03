@@ -35,17 +35,20 @@ const Lanches = () => {
   };
 
   return (
-    // MUDOU AQUI: Fundo claro
-    <div className="min-vh-100 bg-light">
+    <>
       <Navbar />
+      <div className="cine-main-content fade-in">
       <div className="container py-4">
-        <div className="d-flex align-items-center mb-4">
-          {/* MUDOU AQUI: Ícone Vermelho */}
-          <i className="bi bi-cup-straw text-danger display-5 me-3"></i>
-          <div>
-            {/* MUDOU AQUI: Texto Escuro */}
-            <h1 className="text-dark mb-0">Lanches e Combos</h1>
-            <p className="text-secondary mb-0">Gerencie a bomboniere do cinema</p>
+        <div className="card border-0 shadow-sm mb-4 cine-card">
+          <div className="card-body d-flex justify-content-between align-items-center">
+            <div className="d-flex align-items-center">
+              <i className="bi bi-cup-straw text-danger display-5 me-3"></i>
+              <div>
+                <h1 className="text-dark mb-0">Lanches e Combos</h1>
+                <p className="text-secondary mb-0">Gerencie a bomboniere do cinema</p>
+              </div>
+            </div>
+            <span className="badge bg-danger fs-6">{lanches.length} lanche(s)</span>
           </div>
         </div>
 
@@ -61,7 +64,8 @@ const Lanches = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 

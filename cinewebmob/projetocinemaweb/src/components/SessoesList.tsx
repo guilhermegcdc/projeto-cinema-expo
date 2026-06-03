@@ -53,7 +53,7 @@ const SessoesList = ({ sessoes, onDelete, onEdit }: SessoesListProps) => {
   return (
     <>
       <div className="table-responsive">
-        <table className="table table-hover align-middle shadow-sm">
+        <table className="table table-hover align-middle shadow-sm cine-table">
           <thead className="bg-danger text-white">
             <tr>
               <th><i className="bi bi-film me-1"></i>Filme</th>

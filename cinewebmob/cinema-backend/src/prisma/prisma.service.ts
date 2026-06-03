@@ -10,8 +10,6 @@ export class PrismaService extends PrismaClient implements OnModuleInit {
         const connectionString = process.env.DATABASE_URL;
         const pool = new Pool({ connectionString });
         const adapter = new PrismaPg(pool);
-
-        // Passando o adapter para o PrismaClient, como o erro pediu
         super({ adapter });
     }
 

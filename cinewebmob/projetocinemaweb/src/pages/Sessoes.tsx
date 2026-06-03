@@ -35,17 +35,20 @@ const Sessoes = () => {
   };
 
   return (
-    // CORRIGIDO: bg-light (fundo claro)
-    <div className="min-vh-100 bg-light">
+    <>
       <Navbar />
+      <div className="cine-main-content fade-in">
       <div className="container py-4">
-        <div className="d-flex align-items-center mb-4">
-          {/* CORRIGIDO: Ícone Vermelho */}
-          <i className="bi bi-calendar-event text-danger display-5 me-3"></i>
-          <div>
-            {/* CORRIGIDO: Texto Escuro */}
-            <h1 className="text-dark mb-0">Sessões</h1>
-            <p className="text-secondary mb-0">Agende e gerencie as sessões de exibição</p>
+        <div className="card border-0 shadow-sm mb-4 cine-card">
+          <div className="card-body d-flex justify-content-between align-items-center">
+            <div className="d-flex align-items-center">
+              <i className="bi bi-calendar-event text-danger display-5 me-3"></i>
+              <div>
+                <h1 className="text-dark mb-0">Sessões</h1>
+                <p className="text-secondary mb-0">Agende e gerencie as sessões de exibição</p>
+              </div>
+            </div>
+            <span className="badge bg-danger fs-6">{sessoes.length} sessão(ões)</span>
           </div>
         </div>
 
@@ -66,10 +69,6 @@ const Sessoes = () => {
                 <i className="bi bi-list-ul me-2"></i>
                 Sessões Agendadas
               </h4>
-              {/* CORRIGIDO: Badge Vermelha */}
-              <span className="badge bg-danger">
-                {sessoes.length} sessão(ões)
-              </span>
             </div>
             {loading ? (
               <div className="text-center py-5">
@@ -91,7 +90,8 @@ const Sessoes = () => {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 };
 
